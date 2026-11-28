@@ -5,7 +5,7 @@ labeled expected set of CEDE findings in \`manifest.json\`.
 
 Run:
 \`\`\`
-python -m pytest tests/test_rust_projects.py -q
+python -m pytest tests/test_rust_fixtures/projects.py -q
 \`\`\`
 
 These cases cover file-qualified function calls, explicit imports, nested
@@ -25,5 +25,5 @@ They are provided for CEDE parsing and project scans, not as dependencies or
 complete runnable applications.
 
 In the GUI, select **one numbered project directory at a time**. Scanning the
-entire `rust_projects/` parent as one giant project is not equivalent to 30
+entire `rust_fixtures/projects/` parent as one giant project is not equivalent to 30
 independent projects and can introduce module-name collisions.
