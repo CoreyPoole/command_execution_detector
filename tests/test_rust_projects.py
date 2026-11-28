@@ -28,7 +28,7 @@ def test_multi_file_project_inventory():
     folders = {p.name for p in ROOT.iterdir() if p.is_dir()}
     assert folders == {case["name"] for case in PROJECTS}
     for case in PROJECTS:
-        folder = Path(__file__).resolve().parents[1] / case["directory"]
+        folder = ROOT.parent / case["directory"]
         rust_files = list(folder.rglob("*.rs"))
         assert rust_files, case["name"]
         assert len(rust_files) == case["files_scanned"]
