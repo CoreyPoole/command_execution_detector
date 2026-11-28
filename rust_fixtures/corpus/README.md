@@ -1,6 +1,6 @@
 # Expanded Rust regression corpus
 
-The \`rust_corpus/\` directory contains small, individually labeled Rust source
+The \`rust_fixtures/corpus/\` directory contains small, individually labeled Rust source
 fixtures designed for testing CEDE's **static parser and detector**.
 
 * \`safe/\`: fixed commands and misleading lookalikes that should not trigger
@@ -12,7 +12,7 @@ fixtures designed for testing CEDE's **static parser and detector**.
 
 \`manifest.json\` defines the expected severity for each case. Run:
 \`\`\`
-python -m pytest tests/test_rust_corpus.py -q
+python -m pytest tests/test_rust_fixtures/corpus.py -q
 python -m pytest tests -q
 \`\`\`
 
@@ -29,9 +29,9 @@ never silently relabel failures to make a green CI run.
 
 ## Try the corpus in the application
 
-- CLI: `python -m cede rust_corpus --fail-on none` (shows findings and
+- CLI: `python -m cede rust_fixtures/corpus --fail-on none` (shows findings and
   the 12 *expected* parse errors for deliberately malformed examples).
-- GUI: `cede-gui`, then **Scan Project** and select `rust_corpus/`.
-- Focused CLI: `python -m cede rust_corpus/high/user_1_sink_1.rs`.
+- GUI: `cede-gui`, then **Scan Project** and select `rust_fixtures/corpus/`.
+- Focused CLI: `python -m cede rust_fixtures/corpus/high/user_1_sink_1.rs`.
 
 Do not execute or compile the intentionally unsafe fixtures as real programs.
