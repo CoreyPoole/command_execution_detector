@@ -19,6 +19,26 @@ Exit status: 0 = ok, 1 = a finding at/above `--fail-on` (default high), 2 = bad 
 
 Severity filters affect which findings appear in CLI output, but summary counts describe the entire scan. The GUI exports the full scan report even when a severity filter is selected.
 
+## Custom detection rules demonstration
+
+A ready-to-use file, `custom_rules_demo.json`, is included in the project root.
+It overrides only `sanitizers` with an empty list; all other detection rules
+keep their defaults. This deliberately makes the scanner more conservative
+about sanitizer recognition. It is a classroom demonstration, not a recommended
+production ruleset.
+
+Compare the same file before and after the rules override:
+
+```bash
+python3 -m cede rust_fixtures/demo/safe.rs --fail-on none
+python3 -m cede rust_fixtures/demo/safe.rs --rules custom_rules_demo.json --fail-on none
+```
+
+The default scan reports one **Low** finding; the custom-rules scan reports
+one **High** finding. In the GUI, click **Detection Rules**, choose
+`custom_rules_demo.json`, and scan `rust_fixtures/demo/safe.rs` again.
+Restart CEDE to return to default rules.
+
 ## Tests
     python -m pytest tests
 
