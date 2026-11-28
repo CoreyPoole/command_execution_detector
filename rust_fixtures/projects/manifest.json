@@ -4,7 +4,7 @@
   "projects": [
     {
       "name": "01_user_shell",
-      "directory": "rust_projects/01_user_shell",
+      "directory": "projects/01_user_shell",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -17,7 +17,7 @@
     },
     {
       "name": "02_user_plain",
-      "directory": "rust_projects/02_user_plain",
+      "directory": "projects/02_user_plain",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -30,7 +30,7 @@
     },
     {
       "name": "03_env_plain",
-      "directory": "rust_projects/03_env_plain",
+      "directory": "projects/03_env_plain",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -43,7 +43,7 @@
     },
     {
       "name": "04_env_shell",
-      "directory": "rust_projects/04_env_shell",
+      "directory": "projects/04_env_shell",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -56,7 +56,7 @@
     },
     {
       "name": "05_file_plain",
-      "directory": "rust_projects/05_file_plain",
+      "directory": "projects/05_file_plain",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -69,7 +69,7 @@
     },
     {
       "name": "06_file_dynamic_program",
-      "directory": "rust_projects/06_file_dynamic_program",
+      "directory": "projects/06_file_dynamic_program",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -82,7 +82,7 @@
     },
     {
       "name": "07_network_plain",
-      "directory": "rust_projects/07_network_plain",
+      "directory": "projects/07_network_plain",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -95,7 +95,7 @@
     },
     {
       "name": "08_literal_plain",
-      "directory": "rust_projects/08_literal_plain",
+      "directory": "projects/08_literal_plain",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [],
@@ -103,7 +103,7 @@
     },
     {
       "name": "09_literal_shell",
-      "directory": "rust_projects/09_literal_shell",
+      "directory": "projects/09_literal_shell",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -116,7 +116,7 @@
     },
     {
       "name": "10_return_env_program",
-      "directory": "rust_projects/10_return_env_program",
+      "directory": "projects/10_return_env_program",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -129,7 +129,7 @@
     },
     {
       "name": "11_return_env_arg",
-      "directory": "rust_projects/11_return_env_arg",
+      "directory": "projects/11_return_env_arg",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -142,7 +142,7 @@
     },
     {
       "name": "12_return_safe",
-      "directory": "rust_projects/12_return_safe",
+      "directory": "projects/12_return_safe",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [],
@@ -150,7 +150,7 @@
     },
     {
       "name": "13_explicit_use_user",
-      "directory": "rust_projects/13_explicit_use_user",
+      "directory": "projects/13_explicit_use_user",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -163,7 +163,7 @@
     },
     {
       "name": "14_nested_path",
-      "directory": "rust_projects/14_nested_path",
+      "directory": "projects/14_nested_path",
       "files_scanned": 3,
       "parse_errors": 0,
       "findings": [
@@ -176,7 +176,7 @@
     },
     {
       "name": "15_distinct_module_names",
-      "directory": "rust_projects/15_distinct_module_names",
+      "directory": "projects/15_distinct_module_names",
       "files_scanned": 3,
       "parse_errors": 0,
       "findings": [],
@@ -184,7 +184,7 @@
     },
     {
       "name": "16_two_severities",
-      "directory": "rust_projects/16_two_severities",
+      "directory": "projects/16_two_severities",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -201,7 +201,7 @@
     },
     {
       "name": "17_three_file_chain",
-      "directory": "rust_projects/17_three_file_chain",
+      "directory": "projects/17_three_file_chain",
       "files_scanned": 3,
       "parse_errors": 0,
       "findings": [
@@ -214,7 +214,7 @@
     },
     {
       "name": "18_input_overwritten_safe",
-      "directory": "rust_projects/18_input_overwritten_safe",
+      "directory": "projects/18_input_overwritten_safe",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [],
@@ -222,7 +222,7 @@
     },
     {
       "name": "19_unused_source",
-      "directory": "rust_projects/19_unused_source",
+      "directory": "projects/19_unused_source",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [],
@@ -230,7 +230,7 @@
     },
     {
       "name": "20_static_shell_in_helper",
-      "directory": "rust_projects/20_static_shell_in_helper",
+      "directory": "projects/20_static_shell_in_helper",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -243,7 +243,7 @@
     },
     {
       "name": "21_cargo_user_shell",
-      "directory": "rust_projects/21_cargo_user_shell",
+      "directory": "projects/21_cargo_user_shell",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -256,7 +256,7 @@
     },
     {
       "name": "22_cargo_safe_arg",
-      "directory": "rust_projects/22_cargo_safe_arg",
+      "directory": "projects/22_cargo_safe_arg",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [],
@@ -264,7 +264,7 @@
     },
     {
       "name": "23_cargo_nested_module",
-      "directory": "rust_projects/23_cargo_nested_module",
+      "directory": "projects/23_cargo_nested_module",
       "files_scanned": 3,
       "parse_errors": 0,
       "findings": [
@@ -277,7 +277,7 @@
     },
     {
       "name": "24_cargo_explicit_import",
-      "directory": "rust_projects/24_cargo_explicit_import",
+      "directory": "projects/24_cargo_explicit_import",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -290,7 +290,7 @@
     },
     {
       "name": "25_cargo_return_literal",
-      "directory": "rust_projects/25_cargo_return_literal",
+      "directory": "projects/25_cargo_return_literal",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [],
@@ -298,7 +298,7 @@
     },
     {
       "name": "26_cargo_return_env_program",
-      "directory": "rust_projects/26_cargo_return_env_program",
+      "directory": "projects/26_cargo_return_env_program",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -311,7 +311,7 @@
     },
     {
       "name": "27_cargo_two_findings",
-      "directory": "rust_projects/27_cargo_two_findings",
+      "directory": "projects/27_cargo_two_findings",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -328,7 +328,7 @@
     },
     {
       "name": "28_cargo_file_arg",
-      "directory": "rust_projects/28_cargo_file_arg",
+      "directory": "projects/28_cargo_file_arg",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [
@@ -341,7 +341,7 @@
     },
     {
       "name": "29_cargo_unused_source",
-      "directory": "rust_projects/29_cargo_unused_source",
+      "directory": "projects/29_cargo_unused_source",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [],
@@ -349,7 +349,7 @@
     },
     {
       "name": "30_cargo_static_shell",
-      "directory": "rust_projects/30_cargo_static_shell",
+      "directory": "projects/30_cargo_static_shell",
       "files_scanned": 2,
       "parse_errors": 0,
       "findings": [

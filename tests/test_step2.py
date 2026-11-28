@@ -3,7 +3,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from cede.rust_parser import RustParser
 from cede.sink_detector import SinkDetector
 
-S = pathlib.Path(__file__).resolve().parents[1] / "samples"
+S = pathlib.Path(__file__).resolve().parents[1] / "rust_fixtures" / "demo"
 
 
 def sinks_for(src):

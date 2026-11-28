@@ -71,14 +71,14 @@ def _read_manifest(root: Path):
         document = json.loads(manifest_file.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise ValueError(
-            f"Select a rust_corpus or rust_projects folder containing manifest.json: {exc}"
+            f"Select a corpus or projects folder containing manifest.json: {exc}"
         ) from exc
     if not isinstance(document, dict):
         raise ValueError("Invalid manifest: expected a JSON object")
     if isinstance(document.get("cases"), list) and "projects" not in document:
-        return "Rust files", "rust_corpus", document["cases"]
+        return "Rust files", "corpus", document["cases"]
     if isinstance(document.get("projects"), list) and "cases" not in document:
-        return "Rust projects", "rust_projects", document["projects"]
+        return "Rust projects", "projects", document["projects"]
     raise ValueError("Manifest must contain exactly one of 'cases' or 'projects'")
 
 
@@ -87,7 +87,7 @@ def _compare_file(root: Path, item: dict, controller: ScanController) -> CaseRes
     expected = item["expected"]
     if expected not in EXPECTED:
         raise ValueError(f"Invalid expected severity for {name}: {expected}")
-    target = _inside_suite(root, name, "rust_corpus")
+    target = _inside_suite(root, name, "corpus")
     try:
         report = controller.scan_file(target)
         observed = [finding.severity.value for finding in report.findings]
@@ -110,7 +110,7 @@ def _findings_label(entries: list[tuple[str, str]]) -> str:
 
 def _compare_project(root: Path, item: dict, controller: ScanController) -> CaseResult:
     name = item["name"]
-    directory = _inside_suite(root, item["directory"], "rust_projects")
+    directory = _inside_suite(root, item["directory"], "projects")
     report = controller.scan_project(directory)
     found = sorted(
         (finding.file.relative_to(directory).as_posix(), finding.severity.value)
@@ -149,7 +149,7 @@ def evaluate_suite(
             result.cancelled = True
             break
         try:
-            case = (_compare_file(root, item, controller) if kind == "rust_corpus"
+            case = (_compare_file(root, item, controller) if kind == "corpus"
                     else _compare_project(root, item, controller))
         except (OSError, ValueError, KeyError, TypeError) as exc:
             label = str(item.get("path", item.get("name", f"case {index}")))

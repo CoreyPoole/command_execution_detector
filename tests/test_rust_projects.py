@@ -7,13 +7,13 @@ from pathlib import Path
 import pytest
 from cede.scan_controller import ScanController
 
-ROOT = Path(__file__).resolve().parents[1] / "rust_projects"
+ROOT = Path(__file__).resolve().parents[1] / "rust_fixtures" / "projects"
 PROJECTS = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["projects"]
 
 
 @pytest.mark.parametrize("case", PROJECTS, ids=lambda case: case["name"])
 def test_multi_file_rust_project(case):
-    folder = Path(__file__).resolve().parents[1] / case["directory"]
+    folder = ROOT.parent / case["directory"]
     report = ScanController().scan_project(folder)
     actual = [{"file": f.file.relative_to(folder).as_posix(),
                "severity": f.severity.value} for f in report.findings]

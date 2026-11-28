@@ -10,7 +10,7 @@ from .testing_dashboard import CaseResult, SuiteResult, evaluate_suite
 
 def _default_suite() -> str:
     for base in (Path.cwd(), Path(__file__).resolve().parent.parent):
-        path = base / "rust_corpus"
+        path = base / "rust_fixtures" / "corpus"
         if (path / "manifest.json").is_file():
             return str(path)
     return ""
@@ -27,7 +27,7 @@ class TestingDashboardWindow(tk.Toplevel):
         self.rules = rules
         self.suite_path = tk.StringVar(value=_default_suite())
         self.only_failures = tk.BooleanVar(value=False)
-        self.summary = tk.StringVar(value="Select rust_corpus or rust_projects, then Run Tests.")
+        self.summary = tk.StringVar(value="Select corpus or projects, then Run Tests.")
         self.progress_text = tk.StringVar(value="No test run yet.")
         self._results: queue.Queue = queue.Queue()
         self._cancel = threading.Event()
@@ -92,7 +92,7 @@ class TestingDashboardWindow(tk.Toplevel):
         ).pack(anchor="w", pady=(8, 0))
 
     def _browse(self):
-        path = filedialog.askdirectory(parent=self, title="Select rust_corpus or rust_projects")
+        path = filedialog.askdirectory(parent=self, title="Select corpus or projects")
         if path:
             self.suite_path.set(path)
 
@@ -101,7 +101,7 @@ class TestingDashboardWindow(tk.Toplevel):
             return
         root = Path(self.suite_path.get()).expanduser()
         if not (root / "manifest.json").is_file():
-            messagebox.showerror("Test Dashboard", "Select the rust_corpus or rust_projects "
+            messagebox.showerror("Test Dashboard", "Select the corpus or projects "
                                  "folder containing manifest.json.", parent=self)
             return
 

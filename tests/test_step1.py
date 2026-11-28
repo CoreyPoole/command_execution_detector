@@ -5,7 +5,7 @@ from cede.file_scanner import FileScanner
 from cede.rust_parser import RustParser
 from cede.models import ParseError
 
-S = pathlib.Path(__file__).resolve().parents[1] / "samples"
+S = pathlib.Path(__file__).resolve().parents[1] / "rust_fixtures" / "demo"
 
 
 def test_discovers_rs_files():

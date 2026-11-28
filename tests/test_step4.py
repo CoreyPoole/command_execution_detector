@@ -13,7 +13,7 @@ from cede.report_exporter import ReportExporter
 from cede.scan_controller import ScanController
 
 
-SAMPLES = pathlib.Path(__file__).resolve().parents[1] / "samples"
+SAMPLES = pathlib.Path(__file__).resolve().parents[1] / "rust_fixtures" / "demo"
 
 
 def findings(src):

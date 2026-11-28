@@ -11,14 +11,14 @@ import pytest
 from cede.models import ParseError
 from cede.scan_controller import ScanController
 
-ROOT = Path(__file__).resolve().parents[1] / "rust_corpus"
+ROOT = Path(__file__).resolve().parents[1] / "rust_fixtures" / "corpus"
 MANIFEST = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
 CASES = MANIFEST["cases"]
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda case: case["path"])
 def test_labeled_rust_corpus(case):
-    path = Path(__file__).resolve().parents[1] / case["path"]
+    path = ROOT.parent / case["path"]
     assert path.is_file()
     if case["expected"] == "ParseError":
         with pytest.raises(ParseError):

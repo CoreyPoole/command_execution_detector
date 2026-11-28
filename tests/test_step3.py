@@ -5,7 +5,7 @@ from cede.rust_parser import RustParser
 from cede.sink_detector import SinkDetector
 from cede.taint_analyzer import TaintAnalyzer
 
-S = pathlib.Path(__file__).resolve().parents[1] / "samples"
+S = pathlib.Path(__file__).resolve().parents[1] / "rust_fixtures" / "demo"
 
 
 def paths(src):

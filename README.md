@@ -8,10 +8,10 @@ strings are never matched.
     pip install -r requirements.txt        # GUI also needs Tkinter (included with python.org / macOS Python)
 
 ## Use
-    python -m cede samples                         # scan a project folder or a single .rs file
-    python -m cede samples/vulnerable.rs --min-severity high
-    python -m cede samples --format json -o report.json
-    python -m cede samples --rules my_rules.json   # custom detection rules
+    python -m cede rust_fixtures/demo                         # scan a project folder or a single .rs file
+    python -m cede rust_fixtures/demo/vulnerable.rs --min-severity high
+    python -m cede rust_fixtures/demo --format json -o report.json
+    python -m cede rust_fixtures/demo --rules my_rules.json   # custom detection rules
     python -m cede --dump-default-rules > my_rules.json   # starting point for custom rules
     python -m cede --gui                           # graphical interface (or: python -m cede.gui)
 
@@ -30,19 +30,29 @@ From the repository root:
 python3 -m pip install -e ".[dev]"
 python3 -m pytest tests -q -rs
 python3 -m build
-python3 -m cede samples/vulnerable.rs --fail-on none
+python3 -m cede rust_fixtures/demo/vulnerable.rs --fail-on none
 python3 -m cede --gui
 ```
 
-In the GUI, scan `samples/vulnerable.rs`, select **High**, and export
+In the GUI, scan `rust_fixtures/demo/vulnerable.rs`, select **High**, and export
 a JSON report. The saved report should still contain all severities,
 including Low findings. Run the **Test Dashboard** separately on
-`rust_corpus` and `rust_projects`; expected parse-error cases appear
+`rust_fixtures/corpus` and `rust_fixtures/projects`; expected parse-error cases appear
 as **SKIP** in that dashboard.
 
 Build output goes under `dist/`. The benchmark fixtures are packaged
-with the Python distribution; `rust_corpus/` and `rust_projects/` are
+with the Python distribution; `rust_fixtures/corpus/` and `rust_fixtures/projects/` are
 larger development-only regression collections.
+
+## Rust test fixtures
+
+All Rust demonstration and regression files are under `rust_fixtures/`:
+- `demo/`: vulnerable, safe, and intentionally broken Rust files for class demonstrations.
+- `edge_cases/`: extra detection examples.
+- `corpus/`: 151 labeled individual files and their manifest.
+- `projects/`: 30 independent multi-file projects and their manifest.
+
+These files are analyzed as source text and should not be executed.
 
 ## Layout (maps to the SDS class diagram)
 | Module | SDS class(es) |
@@ -68,7 +78,7 @@ larger development-only regression collections.
 
 ## Development and installation (v0.2)
 - Use Python 3.11 or newer and run `python -m pip install -e ".[dev]"`.
-- CLI: `cede samples`; desktop GUI: `cede-gui` (requires Tkinter).
+- CLI: `cede rust_fixtures/demo`; desktop GUI: `cede-gui` (requires Tkinter).
 - Benchmark: `python -m cede.benchmark` reports precision and recall on a
   small synthetic security regression corpus, not real-world accuracy.
 - Build wheel and source distribution with `python -m build`.
@@ -94,9 +104,9 @@ larger development-only regression collections.
 
 ## Large Rust regression sets
 
-- `rust_corpus/` contains 151 labeled single-file Rust cases: safe, High,
+- `rust_fixtures/corpus/` contains 151 labeled single-file Rust cases: safe, High,
   Medium, Low, flow, and invalid-syntax cases.
-- `rust_projects/` contains 30 labeled multi-file projects, including
+- `rust_fixtures/projects/` contains 30 labeled multi-file projects, including
   conventional Cargo `src/` layouts and nested modules.
 - Run `python -m pytest tests/test_rust_corpus.py tests/test_rust_projects.py -q`
   to test them individually, or `python -m pytest tests -q` for everything.
@@ -107,12 +117,12 @@ The labels are regression expectations, **not** independent security ground trut
 ## GUI Test Dashboard
 
 Open the desktop GUI with `python -m cede --gui` (or `cede-gui`),
-then click **Test Dashboard**. Select the `rust_corpus` or `rust_projects`
+then click **Test Dashboard**. Select the `rust_fixtures/corpus` or `rust_fixtures/projects`
 folder containing a `manifest.json`, and click **Run Tests**.
 
 The dashboard compares findings against the **expected manifest labels**.
-Each Rust file in `rust_corpus` is scanned separately. Each numbered
-Rust project in `rust_projects` is likewise scanned independently, so
+Each Rust file in `rust_fixtures/corpus` is scanned separately. Each numbered
+Rust project in `rust_fixtures/projects` is likewise scanned independently, so
 other projects cannot interfere with cross-file name resolution.
 
 - **PASS**: finding severity, or the project's full findings and counts, match.

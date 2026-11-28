@@ -9,7 +9,7 @@ from cede.report_exporter import ReportExporter
 from cede.scan_controller import ScanController
 
 
-SAMPLES = Path(__file__).resolve().parents[1] / "samples"
+SAMPLES = Path(__file__).resolve().parents[1] / "rust_fixtures" / "demo"
 
 
 def test_gui_export_includes_findings_hidden_by_filter(tmp_path, monkeypatch):

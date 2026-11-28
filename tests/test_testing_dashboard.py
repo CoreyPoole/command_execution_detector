@@ -16,13 +16,13 @@ def make_suite(tmp_path, kind, entries, sources):
         path = root / filename
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
-    key = "cases" if kind == "rust_corpus" else "projects"
+    key = "cases" if kind == "corpus" else "projects"
     (root / "manifest.json").write_text(json.dumps({key: entries}), encoding="utf-8")
     return root
 
 
 def test_existing_single_file_corpus():
-    result = evaluate_suite(ROOT / "rust_corpus")
+    result = evaluate_suite(ROOT / "rust_fixtures" / "corpus")
     assert result.total == 151
     assert (result.passed, result.failed, result.skipped) == (139, 0, 12)
     assert result.processed == 151
@@ -30,15 +30,15 @@ def test_existing_single_file_corpus():
 
 
 def test_existing_independent_project_corpus():
-    result = evaluate_suite(ROOT / "rust_projects")
+    result = evaluate_suite(ROOT / "rust_fixtures" / "projects")
     assert result.total == 30
     assert (result.passed, result.failed, result.skipped) == (30, 0, 0)
 
 
 def test_mismatch_and_expected_parse_error(tmp_path):
-    root = make_suite(tmp_path, "rust_corpus", [
-        {"path": "rust_corpus/safe.rs", "expected": "High"},
-        {"path": "rust_corpus/broken.rs", "expected": "ParseError"},
+    root = make_suite(tmp_path, "corpus", [
+        {"path": "corpus/safe.rs", "expected": "High"},
+        {"path": "corpus/broken.rs", "expected": "ParseError"},
     ], {
         "safe.rs": 'fn f(){ std::process::Command::new("echo").arg("safe").status().unwrap(); }',
         "broken.rs": "fn broken( { let x = ; }",
@@ -51,8 +51,8 @@ def test_mismatch_and_expected_parse_error(tmp_path):
 
 
 def test_unexpected_parse_error_is_failure(tmp_path):
-    root = make_suite(tmp_path, "rust_corpus", [
-        {"path": "rust_corpus/broken.rs", "expected": "None"}
+    root = make_suite(tmp_path, "corpus", [
+        {"path": "corpus/broken.rs", "expected": "None"}
     ], {"broken.rs": "fn broken( {"})
     result = evaluate_suite(root)
     assert (result.failed, result.skipped) == (1, 0)
@@ -60,8 +60,8 @@ def test_unexpected_parse_error_is_failure(tmp_path):
 
 
 def test_missing_file_is_failure(tmp_path):
-    root = make_suite(tmp_path, "rust_corpus", [
-        {"path": "rust_corpus/gone.rs", "expected": "None"}
+    root = make_suite(tmp_path, "corpus", [
+        {"path": "corpus/gone.rs", "expected": "None"}
     ], {})
     result = evaluate_suite(root)
     assert result.failed == 1
@@ -69,19 +69,19 @@ def test_missing_file_is_failure(tmp_path):
 
 
 def test_manifest_path_cannot_escape_suite(tmp_path):
-    root = make_suite(tmp_path, "rust_corpus", [
-        {"path": "rust_corpus/../private.rs", "expected": "None"}
+    root = make_suite(tmp_path, "corpus", [
+        {"path": "corpus/../private.rs", "expected": "None"}
     ], {})
     result = evaluate_suite(root)
     assert result.failed == 1
-    assert "Invalid rust_corpus manifest path" in result.cases[0].details
+    assert "Invalid corpus manifest path" in result.cases[0].details
 
 
 def test_cancellation_does_not_mark_unrun_cases_passed(tmp_path):
-    entries = [{"path": f"rust_corpus/{i}.rs", "expected": "None"}
+    entries = [{"path": f"corpus/{i}.rs", "expected": "None"}
                for i in range(4)]
     content = 'fn f(){ std::process::Command::new("echo").status().unwrap(); }'
-    root = make_suite(tmp_path, "rust_corpus", entries,
+    root = make_suite(tmp_path, "corpus", entries,
                       {f"{i}.rs": content for i in range(4)})
     processed = []
     result = evaluate_suite(
@@ -107,8 +107,8 @@ def test_invalid_or_empty_manifest_rejected(tmp_path):
 
 
 def test_project_detects_unexpected_finding(tmp_path):
-    root = make_suite(tmp_path, "rust_projects", [{
-        "name": "mini", "directory": "rust_projects/mini",
+    root = make_suite(tmp_path, "projects", [{
+        "name": "mini", "directory": "projects/mini",
         "files_scanned": 1, "parse_errors": 0, "findings": [],
     }], {
         "mini/main.rs": (
@@ -123,8 +123,8 @@ def test_project_detects_unexpected_finding(tmp_path):
 
 
 def test_project_detects_file_count_mismatch(tmp_path):
-    root = make_suite(tmp_path, "rust_projects", [{
-        "name": "mini", "directory": "rust_projects/mini",
+    root = make_suite(tmp_path, "projects", [{
+        "name": "mini", "directory": "projects/mini",
         "files_scanned": 2, "parse_errors": 0, "findings": [],
     }], {"mini/main.rs": 'fn main(){ println!("okay"); }'})
     result = evaluate_suite(root)
