@@ -14,6 +14,10 @@ from .gui_utils import source_context
 _COLORS = {Severity.HIGH: "#c0392b", Severity.MEDIUM: "#d68910", Severity.LOW: "#2874a6"}
 
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+RUST_FIXTURES = PROJECT_ROOT / "rust_fixtures"
+
+
 class MainWindow(tk.Tk):
     def __init__(self, controller: ScanController | None = None):
         super().__init__()
@@ -91,12 +95,14 @@ class MainWindow(tk.Tk):
     # ---- SDS event handlers -----------------------------------------------
     def on_scan_file(self):
         path = filedialog.askopenfilename(title="Select a Rust source file",
+                                          initialdir=str(RUST_FIXTURES / "demo"),
                                           filetypes=[("Rust source", "*.rs"), ("All files", "*.*")])
         if path:
             self._scan_file(Path(path))
 
     def on_scan_project(self):
-        root = filedialog.askdirectory(title="Select project root")
+        root = filedialog.askdirectory(title="Select project root",
+                                      initialdir=str(RUST_FIXTURES))
         if not root:
             return
         n = len(self.controller.scanner.discover_rs_files(Path(root)))
@@ -143,6 +149,7 @@ class MainWindow(tk.Tk):
             messagebox.showinfo("Export Report", "There is nothing to export yet. Run a scan first.")
             return
         path = filedialog.asksaveasfilename(title="Export report", defaultextension=".txt",
+                                            initialdir=str(PROJECT_ROOT),
                                             filetypes=[("Text report", "*.txt"), ("JSON report", "*.json")])
         if path:
             try:
@@ -153,6 +160,7 @@ class MainWindow(tk.Tk):
 
     def on_rules(self):
         path = filedialog.askopenfilename(title="Load detection rules (JSON)",
+                                          initialdir=str(PROJECT_ROOT),
                                           filetypes=[("JSON", "*.json"), ("All files", "*.*")])
         if not path:
             return
