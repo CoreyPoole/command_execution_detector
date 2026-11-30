@@ -92,7 +92,8 @@ class TestingDashboardWindow(tk.Toplevel):
         ).pack(anchor="w", pady=(8, 0))
 
     def _browse(self):
-        path = filedialog.askdirectory(parent=self, title="Select corpus or projects")
+        path = filedialog.askdirectory(parent=self, title="Select corpus or projects",
+                                      initialdir=str(Path(__file__).resolve().parent.parent / "rust_fixtures"))
         if path:
             self.suite_path.set(path)
 
